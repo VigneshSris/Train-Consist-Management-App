@@ -6,30 +6,21 @@ public class Main {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Create LinkedList for ordered train consist
-        LinkedList<String> train = new LinkedList<>();
+        // Create LinkedHashSet for unique + ordered bogies
+        LinkedHashSet<String> trainFormation = new LinkedHashSet<>();
 
-        // Add bogies
-        train.add("Engine");
-        train.add("Sleeper");
-        train.add("AC");
-        train.add("Cargo");
-        train.add("Guard");
+        // Attach bogies
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
 
-        System.out.println("Initial Train Consist:");
-        System.out.println(train);
+        // Attempt duplicate insertion
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
 
-        // Insert Pantry Car at position 2 (index starts from 0)
-        train.add(2, "Pantry Car");
-
-        System.out.println("After inserting Pantry Car at position 2:");
-        System.out.println(train);
-
-        // Remove first and last bogie
-        train.removeFirst();
-        train.removeLast();
-
-        System.out.println("After removing first and last bogie:");
-        System.out.println(train);
+        // Display final formation
+        System.out.println("Final Train Formation (Insertion Order Preserved):");
+        System.out.println(trainFormation);
     }
 }
