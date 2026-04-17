@@ -1,17 +1,26 @@
 import java.util.*;
 
-public class TrainApp {
+public class Main {
 
     public static void main(String[] args) {
 
-        // Welcome message
         System.out.println("=== Train Consist Management App ===");
 
-        // Initialize empty list of bogies
-        List<String> trainConsist = new ArrayList<>();
+        // Create LinkedHashSet for unique + ordered bogies
+        LinkedHashSet<String> trainFormation = new LinkedHashSet<>();
 
-        // Display initial bogie count
-        System.out.println("Train consist initialized.");
-        System.out.println("Initial bogie count: " + trainConsist.size());
+        // Attach bogies
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
+
+        // Attempt duplicate insertion
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+
+        // Display final formation
+        System.out.println("Final Train Formation (Insertion Order Preserved):");
+        System.out.println(trainFormation);
     }
 }
