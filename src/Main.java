@@ -1,13 +1,25 @@
-import java.util.*;
-import java.util.stream.*;
+class InvalidCapacityException extends Exception {
+    public InvalidCapacityException(String message) {
+        super(message);
+    }
+}
 
-class Bogie {
-    String name;
+class PassengerBogie {
+    String type;
     int capacity;
 
-    Bogie(String name, int capacity) {
-        this.name = name;
+    PassengerBogie(String type, int capacity) throws InvalidCapacityException {
+
+        if (capacity <= 0) {
+            throw new InvalidCapacityException("Capacity must be greater than zero");
+        }
+
+        this.type = type;
         this.capacity = capacity;
+    }
+
+    void display() {
+        System.out.println(type + " Bogie - Capacity: " + capacity);
     }
 }
 
@@ -17,52 +29,19 @@ public class Main {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Create dataset
-        List<Bogie> bogies = new ArrayList<>();
+        try {
+            PassengerBogie b1 = new PassengerBogie("Sleeper", 72);
+            PassengerBogie b2 = new PassengerBogie("AC Chair", 48);
+            PassengerBogie b3 = new PassengerBogie("First Class", -10); // invalid
 
-        bogies.add(new Bogie("Sleeper", 72));
-        bogies.add(new Bogie("AC Chair", 48));
-        bogies.add(new Bogie("First Class", 90));
-        bogies.add(new Bogie("General", 50));
-        bogies.add(new Bogie("Sleeper", 80));
+            b1.display();
+            b2.display();
+            b3.display();
 
-        int threshold = 60;
-
-        // =========================
-        // LOOP-BASED FILTERING
-        // =========================
-        long startLoop = System.nanoTime();
-
-        List<Bogie> loopResult = new ArrayList<>();
-        for (Bogie b : bogies) {
-            if (b.capacity > threshold) {
-                loopResult.add(b);
-            }
+        } catch (InvalidCapacityException e) {
+            System.out.println("Exception: " + e.getMessage());
         }
 
-        long endLoop = System.nanoTime();
-        long loopTime = endLoop - startLoop;
-
-        // =========================
-        // STREAM-BASED FILTERING
-        // =========================
-        long startStream = System.nanoTime();
-
-        List<Bogie> streamResult = bogies.stream()
-                .filter(b -> b.capacity > threshold)
-                .collect(Collectors.toList());
-
-        long endStream = System.nanoTime();
-        long streamTime = endStream - startStream;
-
-        // =========================
-        // OUTPUT
-        // =========================
-        System.out.println("Loop Result Size: " + loopResult.size());
-        System.out.println("Stream Result Size: " + streamResult.size());
-
-        System.out.println("\nExecution Time Comparison:");
-        System.out.println("Loop Time   : " + loopTime + " ns");
-        System.out.println("Stream Time : " + streamTime + " ns");
+        System.out.println("Program continues safely...");
     }
 }
