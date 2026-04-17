@@ -1,17 +1,37 @@
 import java.util.*;
+import java.util.stream.*;
 
-public class TrainApp {
+class Bogie {
+    String name;
+    int capacity;
+
+    Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
+    }
+}
+
+public class Main {
 
     public static void main(String[] args) {
 
-        // Welcome message
         System.out.println("=== Train Consist Management App ===");
 
-        // Initialize empty list of bogies
-        List<String> trainConsist = new ArrayList<>();
+        // List of bogies
+        List<Bogie> bogies = new ArrayList<>();
 
-        // Display initial bogie count
-        System.out.println("Train consist initialized.");
-        System.out.println("Initial bogie count: " + trainConsist.size());
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 48));
+        bogies.add(new Bogie("First Class", 30));
+        bogies.add(new Bogie("General", 50));
+
+        // Calculate total seating capacity using reduce
+        int totalCapacity = bogies.stream()
+                .map(b -> b.capacity)
+                .reduce(0, Integer::sum);
+
+        // Display result
+        System.out.println("Total Seating Capacity of Train:");
+        System.out.println(totalCapacity);
     }
 }
