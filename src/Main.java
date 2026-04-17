@@ -1,25 +1,36 @@
-class InvalidCapacityException extends Exception {
-    public InvalidCapacityException(String message) {
+class CargoSafetyException extends RuntimeException {
+    public CargoSafetyException(String message) {
         super(message);
     }
 }
 
-class PassengerBogie {
-    String type;
-    int capacity;
+class GoodsBogie {
+    String shape;
+    String cargo;
 
-    PassengerBogie(String type, int capacity) throws InvalidCapacityException {
-
-        if (capacity <= 0) {
-            throw new InvalidCapacityException("Capacity must be greater than zero");
-        }
-
-        this.type = type;
-        this.capacity = capacity;
+    GoodsBogie(String shape) {
+        this.shape = shape;
     }
 
-    void display() {
-        System.out.println(type + " Bogie - Capacity: " + capacity);
+    void assignCargo(String cargo) {
+
+        try {
+            System.out.println("Assigning cargo: " + cargo + " to " + shape + " bogie");
+
+            // Safety rule: Rectangular cannot carry Petroleum
+            if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
+                throw new CargoSafetyException("Unsafe assignment: Rectangular bogie cannot carry Petroleum");
+            }
+
+            this.cargo = cargo;
+            System.out.println("Cargo assigned successfully");
+
+        } catch (CargoSafetyException e) {
+            System.out.println("Exception: " + e.getMessage());
+
+        } finally {
+            System.out.println("Cargo assignment process completed for " + shape + " bogie\n");
+        }
     }
 }
 
@@ -27,20 +38,16 @@ public class Main {
 
     public static void main(String[] args) {
 
-        System.out.println("=== Train Consist Management App ===");
+        System.out.println("=== Train Consist Management App ===\n");
 
-        try {
-            PassengerBogie b1 = new PassengerBogie("Sleeper", 72);
-            PassengerBogie b2 = new PassengerBogie("AC Chair", 48);
-            PassengerBogie b3 = new PassengerBogie("First Class", -10); // invalid
+        GoodsBogie b1 = new GoodsBogie("Cylindrical");
+        GoodsBogie b2 = new GoodsBogie("Rectangular");
 
-            b1.display();
-            b2.display();
-            b3.display();
+        // Safe assignment
+        b1.assignCargo("Petroleum");
 
-        } catch (InvalidCapacityException e) {
-            System.out.println("Exception: " + e.getMessage());
-        }
+        // Unsafe assignment
+        b2.assignCargo("Petroleum");
 
         System.out.println("Program continues safely...");
     }
