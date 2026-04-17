@@ -6,32 +6,18 @@ public class Main {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Create ArrayList for passenger bogies
-        ArrayList<String> passengerBogies = new ArrayList<>();
+        // Create HashSet for unique bogie IDs
+        HashSet<String> bogieIDs = new HashSet<>();
 
-        // ADD bogies (Create)
-        passengerBogies.add("Sleeper");
-        passengerBogies.add("AC Chair");
-        passengerBogies.add("First Class");
+        // Add bogie IDs (including duplicates intentionally)
+        bogieIDs.add("BG101");
+        bogieIDs.add("BG102");
+        bogieIDs.add("BG103");
+        bogieIDs.add("BG101"); // duplicate
+        bogieIDs.add("BG102"); // duplicate
 
-        // DISPLAY bogies (Read)
-        System.out.println("Passenger bogies after insertion:");
-        System.out.println(passengerBogies);
-
-        // REMOVE bogie (Delete)
-        passengerBogies.remove("AC Chair");
-
-        System.out.println("After removing AC Chair:");
-        System.out.println(passengerBogies);
-
-        // CHECK existence (Read operation)
-        if (passengerBogies.contains("Sleeper")) {
-            System.out.println("Sleeper bogie exists in the train.");
-        } else {
-            System.out.println("Sleeper bogie not found.");
-        }
-
-        // Final state
-        System.out.println("Final train consist:");
-        System.out.println(passengerBogies);
+        // Display final unique bogie IDs
+        System.out.println("Unique Bogie IDs in Train:");
+        System.out.println(bogieIDs);
     }
+}
